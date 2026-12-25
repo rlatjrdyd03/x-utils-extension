@@ -25,7 +25,7 @@ X(Twitter)에 몇 가지 유용한 기능들을 추가해주는 확장 프로그
 ### 개발 빌드
 
 ```bash
-git clone https://github.com/rlatjrdyd03/x-utils-extension.git
+git clone https://github.com/graybearr/x-utils-extension.git
 cd x-utils-extension
 npm install
 npm run dev

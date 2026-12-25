@@ -1,20 +1,6 @@
 import { logger } from './logger';
 import { showToast } from './toast';
 
-export async function downloadVideo(video: HTMLVideoElement, tweetId: string): Promise<void> {
-    video.dataset.xutilsPost = tweetId;
-    video.dispatchEvent(new Event('xutils-video-source', { bubbles: true }));
-    const url = video.dataset.xutilsSource || video.currentSrc || video.src;
-    delete video.dataset.xutilsPost;
-    delete video.dataset.xutilsSource;
-    try {
-        const started = await chrome.runtime.sendMessage({ type: 'DOWNLOAD_VIDEO', url, tweetId });
-        showToast(chrome.i18n.getMessage(started ? 'videoStartedToast' : 'videoFailedToast'));
-    } catch {
-        showToast(chrome.i18n.getMessage('videoFailedToast'));
-    }
-}
-
 export async function downloadMp4(videoEl: HTMLVideoElement, tweetId: string): Promise<void> {
     const res = await fetch(videoEl.src);
     const blob = await res.blob();

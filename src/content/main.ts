@@ -12,7 +12,6 @@ const cachedSettings: Record<string, boolean> = {
 
 chrome.storage.sync.get(cachedSettings, (settings) => {
     Object.assign(cachedSettings, settings);
-    initGifDownload(cachedSettings);
     initVideoDownload(cachedSettings);
 });
 
@@ -24,3 +23,4 @@ chrome.storage.onChanged.addListener((changes) => {
 
 initViewQuotes(cachedSettings);
 initFixTweet(cachedSettings);
+initGifDownload(cachedSettings);
