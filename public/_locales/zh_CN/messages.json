@@ -38,6 +38,15 @@
     "fixTweetToast": {
         "message": "已复制 $1 链接"
     },
+    "videoDownloadDesc": {
+        "message": "将鼠标悬停在视频上即可保存最高画质的 MP4。"
+    },
+    "videoStartedToast": {
+        "message": "已开始下载视频。"
+    },
+    "videoFailedToast": {
+        "message": "无法下载 MP4。请刷新帖子后重试。"
+    },
     "gifDownloadTitle": {
         "message": "下载 GIF"
     },

@@ -23,7 +23,7 @@ The extension accesses the following data solely to provide its features. Data t
 
 ## Network Access
 
-The GIF download feature fetches media files directly from X's video CDN (`video.twimg.com`). These requests go directly from your browser to X's servers and are not routed through any external server.
+The extension reads video variants from X post responses and temporarily matches them to thumbnails in page memory. The GIF and video download feature fetches media files directly from X's video CDN (`video.twimg.com`). These requests go directly from your browser to X's servers and are not routed through any external server.
 
 ## Third-Party Sharing
 

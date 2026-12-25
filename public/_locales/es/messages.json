@@ -38,6 +38,15 @@
     "fixTweetToast": {
         "message": "Enlace de $1 copiado"
     },
+    "videoDownloadDesc": {
+        "message": "Pasa el cursor sobre el vídeo para guardar el MP4 de mayor calidad."
+    },
+    "videoStartedToast": {
+        "message": "Descarga iniciada."
+    },
+    "videoFailedToast": {
+        "message": "MP4 no disponible. Recarga la publicación e inténtalo de nuevo."
+    },
     "gifDownloadTitle": {
         "message": "Descargar GIF"
     },

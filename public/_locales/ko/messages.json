@@ -38,6 +38,15 @@
     "fixTweetToast": {
         "message": "$1 링크를 복사함"
     },
+    "videoDownloadDesc": {
+        "message": "동영상 위에 마우스를 올리면 최고 화질 MP4 저장 버튼을 표시합니다."
+    },
+    "videoStartedToast": {
+        "message": "동영상 다운로드를 시작했습니다."
+    },
+    "videoFailedToast": {
+        "message": "MP4를 다운로드할 수 없습니다. 게시물을 새로고침한 후 다시 시도하세요."
+    },
     "gifDownloadTitle": {
     "message": "GIF 다운로드"
     },

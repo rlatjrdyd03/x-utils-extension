@@ -38,6 +38,15 @@
     "fixTweetToast": {
         "message": "已複製 $1 連結"
     },
+    "videoDownloadDesc": {
+        "message": "將滑鼠移到影片上即可儲存最高畫質的 MP4。"
+    },
+    "videoStartedToast": {
+        "message": "已開始下載影片。"
+    },
+    "videoFailedToast": {
+        "message": "無法下載 MP4。請重新整理貼文後再試。"
+    },
     "gifDownloadTitle": {
         "message": "下載 GIF"
     },

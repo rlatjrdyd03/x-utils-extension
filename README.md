@@ -8,6 +8,8 @@ X(Twitter)에 몇 가지 유용한 기능들을 추가해주는 확장 프로그
 
 **임베드 링크 복사** - 공유 버튼을 통해 [FxTwitter](https://github.com/FxEmbed/FxEmbed) 또는 [vxTwitter](https://github.com/dylanpdx/BetterTwitFix) 링크를 클립보드에 복사합니다.
 
+**동영상 다운로드** - 동영상 위에 마우스를 올리고 오른쪽 위 버튼을 누르면 X가 제공하는 MP4 중 비트레이트가 가장 높은 파일을 저장합니다. 확장 프로그램 팝업에서 켜거나 끌 수 있습니다.
+
 **GIF 다운로드** - X에 업로드된 GIF를 동영상 또는 GIF로 변환하여 다운로드합니다.
 
 ## Install
@@ -23,7 +25,7 @@ X(Twitter)에 몇 가지 유용한 기능들을 추가해주는 확장 프로그
 ### 개발 빌드
 
 ```bash
-git clone https://github.com/graybearr/x-utils-extension.git
+git clone https://github.com/rlatjrdyd03/x-utils-extension.git
 cd x-utils-extension
 npm install
 npm run dev

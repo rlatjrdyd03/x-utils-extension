@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-    const FEATURES = ['viewquotes', 'fixtweet', 'autoTranslate', 'gifdownload']; // 기능 추가 시 작성
+    const FEATURES = ['viewquotes', 'fixtweet', 'autoTranslate', 'gifdownload', 'videodownload']; // 기능 추가 시 작성
     const defaults = Object.fromEntries(FEATURES.map(id => [id, id !== 'gifdownload' && id !== 'autoTranslate']));
 
     // 다국어 적용

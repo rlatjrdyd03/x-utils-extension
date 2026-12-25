@@ -1,0 +1,8 @@
+[data-xutils-download] {
+    opacity: 0;
+}
+
+:hover > [data-xutils-download],
+[data-xutils-download]:focus-visible {
+    opacity: 1;
+}

@@ -38,6 +38,15 @@
     "fixTweetToast": {
         "message": "$1 link copied"
     },
+    "videoDownloadDesc": {
+        "message": "Hover over a video to save the highest quality MP4."
+    },
+    "videoStartedToast": {
+        "message": "Video download started."
+    },
+    "videoFailedToast": {
+        "message": "MP4 unavailable. Reload the post and try again."
+    },
     "gifDownloadTitle": {
         "message": "Download GIF"
     },

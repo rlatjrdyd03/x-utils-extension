@@ -28,6 +28,17 @@ chrome.runtime.onConnect.addListener((port) => {
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     logger.info('background', `메시지 받음: ${message.type}`);
+    if (message.type === 'DOWNLOAD_VIDEO') {
+        const { url, tweetId } = message;
+        if (typeof url !== 'string' || !/^https:\/\/video\.twimg\.com\/[\w./-]+\.mp4(?:\?[^\s#]*)?$/.test(url)
+            || typeof tweetId !== 'string' || !/^\d+$/.test(tweetId)) {
+            sendResponse(false);
+            return;
+        }
+        chrome.downloads.download({ url, filename: 'xutils_' + tweetId + '_video.mp4' })
+            .then(() => sendResponse(true), () => sendResponse(false));
+        return true;
+    }
     if (message.type !== 'CONVERT_GIF') return;
 
     const tabId = sender.tab?.id;
