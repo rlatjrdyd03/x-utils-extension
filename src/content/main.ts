@@ -1,7 +1,7 @@
-import './features/mediaDownload.css';
 import { initViewQuotes } from "./features/viewQuotes";
 import { initFixTweet } from "./features/fixTweet";
-import { initMediaDownload } from './features/mediaDownload';
+import { initGifDownload } from './features/gifDownload';
+import { initVideoDownload } from './features/videoDownload';
 
 const cachedSettings: Record<string, boolean> = {
     viewquotes: true,
@@ -12,7 +12,8 @@ const cachedSettings: Record<string, boolean> = {
 
 chrome.storage.sync.get(cachedSettings, (settings) => {
     Object.assign(cachedSettings, settings);
-    initMediaDownload(cachedSettings);
+    initGifDownload(cachedSettings);
+    initVideoDownload(cachedSettings);
 });
 
 chrome.storage.onChanged.addListener((changes) => {

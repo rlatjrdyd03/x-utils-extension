@@ -19,7 +19,7 @@
     "content_scripts": [
         {
             "matches": ["https://twitter.com/*", "https://x.com/*"],
-            "js": ["src/videoSources.js"],
+            "js": ["src/videoSources.ts"],
             "world": "MAIN",
             "run_at": "document_start"
         },

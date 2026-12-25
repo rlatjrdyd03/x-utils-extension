@@ -1,26 +1,22 @@
-import { showDropdown } from '../utils/dropdown';
-import { downloadMp4, downloadGif } from '../utils/download';
-import { getTweetInfoFromArticle } from '../utils/tweet';
-import { showToast } from '../utils/toast';
+import './downloadButton.css';
+import { getTweetInfoFromArticle } from './tweet';
+import { showToast } from './toast';
 
-async function saveVideo(video: HTMLVideoElement, tweetId: string): Promise<void> {
-    video.dataset.xutilsPost = tweetId;
-    video.dispatchEvent(new Event('xutils-video-source', { bubbles: true }));
-    const url = video.dataset.xutilsSource || video.currentSrc || video.src;
-    delete video.dataset.xutilsPost;
-    delete video.dataset.xutilsSource;
-    try {
-        const started = await chrome.runtime.sendMessage({ type: 'DOWNLOAD_VIDEO', url, tweetId });
-        showToast(chrome.i18n.getMessage(started ? 'videoStartedToast' : 'videoFailedToast'));
-    } catch {
-        showToast(chrome.i18n.getMessage('videoFailedToast'));
-    }
-}
+type MediaKind = 'gif' | 'video';
+type DownloadHandler = (
+    video: HTMLVideoElement,
+    tweetId: string,
+    button: HTMLButtonElement,
+    position: 'top' | 'bottom'
+) => void;
 
-function injectDownloadButton(container: HTMLElement, isGif: boolean): void {
+const handlers: Partial<Record<MediaKind, DownloadHandler>> = {};
+
+function injectDownloadButton(container: HTMLElement, kind: MediaKind, onDownload: DownloadHandler): void {
+    const isGif = kind === 'gif';
     const position = isGif && container.closest('[role="dialog"]') ? 'bottom' : 'top';
     const btn = document.createElement('button');
-    btn.dataset.xutilsDownload = isGif ? 'gif' : 'video';
+    btn.dataset.xutilsDownload = kind;
     btn.title = chrome.i18n.getMessage(isGif ? 'downloadGifBtn' : 'downloadVideoBtn');
     btn.setAttribute('aria-label', btn.title);
     btn.innerHTML = `
@@ -60,21 +56,23 @@ function injectDownloadButton(container: HTMLElement, isGif: boolean): void {
             showToast(chrome.i18n.getMessage('NoTweetIdToast'));
             return;
         }
-        if (!isGif) {
-            void saveVideo(videoEl, tweetId);
-            return;
-        }
-        showDropdown(btn, [
-            { label: chrome.i18n.getMessage('downloadVideoBtn'), onClick: () => downloadMp4(videoEl, tweetId) },
-            { label: chrome.i18n.getMessage('downloadGifBtn'), onClick: () => downloadGif(videoEl, tweetId) },
-        ], position === 'bottom' ? 'up' : 'down');
+        onDownload(videoEl, tweetId, btn, position);
     });
 
     if (getComputedStyle(container).position === 'static') container.style.position = 'relative';
     container.appendChild(btn);
 }
 
-export function initMediaDownload(settings: Record<string, boolean>): void {
+// Both features share one observer so a recycled player only gets one button.
+export function registerDownload(kind: MediaKind, settings: Record<string, boolean>, handler: DownloadHandler): void {
+    handlers[kind] = handler;
+    if (observer) return;
+    observePlayers(settings);
+}
+
+let observer: MutationObserver | undefined;
+
+function observePlayers(settings: Record<string, boolean>): void {
     function scan() {
         const active = new Set<HTMLElement>();
         for (const video of document.querySelectorAll('video')) {
@@ -85,13 +83,15 @@ export function initMediaDownload(settings: Record<string, boolean>): void {
 
             const isGif = /\/tweet_video(?:_thumb)?\//.test(video.poster + ' ' + video.src)
                 || Array.from(container.querySelectorAll('span')).some(span => span.textContent?.trim() === 'GIF');
-            if (!settings[isGif ? 'gifdownload' : 'videodownload']) continue;
+            const kind = isGif ? 'gif' : 'video';
+            const handler = handlers[kind];
+            if (!handler || !settings[isGif ? 'gifdownload' : 'videodownload']) continue;
 
             active.add(container);
             const button = container.querySelector<HTMLElement>(':scope > [data-xutils-download]');
-            if (button?.dataset.xutilsDownload === (isGif ? 'gif' : 'video')) continue;
+            if (button?.dataset.xutilsDownload === kind) continue;
             button?.remove();
-            injectDownloadButton(container, isGif);
+            injectDownloadButton(container, kind, handler);
         }
         for (const button of document.querySelectorAll('[data-xutils-download]')) {
             if (!button.parentElement || !active.has(button.parentElement)) button.remove();
@@ -99,7 +99,7 @@ export function initMediaDownload(settings: Record<string, boolean>): void {
     }
 
     let pending = false;
-    const observer = new MutationObserver(() => {
+    observer = new MutationObserver(() => {
         if (pending) return;
         pending = true;
         requestAnimationFrame(() => {
@@ -111,5 +111,5 @@ export function initMediaDownload(settings: Record<string, boolean>): void {
     chrome.storage.onChanged.addListener(changes => {
         if ('gifdownload' in changes || 'videodownload' in changes) scan();
     });
-    scan();
+    queueMicrotask(scan);
 }
